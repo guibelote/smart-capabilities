@@ -1,0 +1,13 @@
+Smart Capabilities TCC — pacote de compartilhamento
+Versão do pacote: 1.0.0 (versão de preparação; aplicação FastAPI permanece 2.0.0)
+Data de preparação: 2026-10-24
+Modo: código-fonte com ambiente virtual local criado na primeira execução
+
+Conteúdo: backend, interface, modelo ML existente, gráficos, log sintético, datasets documentados e SQLite demonstrativo limpo.
+
+Limitações conhecidas:
+- A instalação inicial de dependências exige Internet e grava somente em .venv desta pasta.
+- Chart.js, Lucide e Google Fonts são carregados por CDN; o pacote não é totalmente offline.
+- Ollama é opcional; modelo padrão qwen2.5:1.5b, sem download automático.
+- O pacote não inclui o banco de desenvolvimento, runtime, executáveis, build, dist ou ZIPs.
+- Verifique RELATORIO_TESTES_DISTRIBUICAO.md para os testes realmente executados e limitações de HTTP/visual.

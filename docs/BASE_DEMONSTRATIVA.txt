@@ -1,0 +1,9 @@
+BASE DE DADOS DA VERSAO ACADEMICA
+
+O pacote e distribuido com uma copia demonstrativa limpa do banco SQLite. Ela contem
+o esquema da aplicacao e oito colaboradores de exemplo definidos em db.py, sem
+projetos, tarefas, eventos ou previsoes. A aplicacao grava alteracoes na copia local
+ao lado do executavel. O banco de desenvolvimento nao acompanha o pacote.
+
+Para conferir as metricas de conteudo da copia antes de testar:
+projetos=0, tarefas=0, colaboradores=8, eventos=0, previsoes_ml=0.

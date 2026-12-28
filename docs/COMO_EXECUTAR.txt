@@ -1,0 +1,45 @@
+SMART CAPABILITIES TCC — INSTRUCOES DE EXECUCAO
+PACOTE DE COMPARTILHAMENTO 1.0.0 — 24/10/2026
+
+REQUISITOS
+- Windows x64 e porta local 8000 livre.
+- Python 3.13 x64 recomendado; mínimo previsto: Python 3.10.
+- Internet na primeira inicializacao para instalar requisitos dentro de .venv local.
+- A interface usa Chart.js, Lucide e fontes Google por CDN; nao e totalmente offline.
+- Ollama e opcional.
+
+INICIALIZACAO
+1. Extraia a pasta inteira para um local onde seu usuario possa gravar arquivos.
+2. Execute INICIAR_SISTEMA.bat.
+3. Na primeira execucao, o BAT cria .venv e instala requirements.txt somente nesse ambiente.
+4. Acesse http://127.0.0.1:8000 se o navegador nao abrir.
+5. Para encerrar, pressione Ctrl+C na janela do servidor.
+
+O servidor permanece limitado a 127.0.0.1. Se a porta 8000 ja estiver em uso, o launcher avisa e nao inicia outra instancia.
+
+BANCO DE DADOS
+A distribuicao inclui smart_capabilities.db, uma copia demonstrativa com oito colaboradores de exemplo e sem projetos, tarefas, eventos ou previsoes. As alteracoes feitas na interface ficam no banco desta pasta. O banco de desenvolvimento nao foi incluido. Faca uma copia do banco demonstrativo antes de reutilizar a pasta.
+
+OLLAMA OPCIONAL
+O projeto nao exige Ollama. Para habilitar respostas generativas:
+1. Instale Ollama pelo site oficial: https://ollama.com/download/windows
+2. Verifique no PowerShell: ollama --version, ollama list e
+   Invoke-RestMethod http://127.0.0.1:11434/api/version
+3. O modelo padrao e qwen2.5:1.5b. Se necessario, instale manualmente com:
+   ollama pull qwen2.5:1.5b
+4. Configure antes de iniciar, na mesma sessao PowerShell:
+   $env:OLLAMA_MODEL = "qwen2.5:1.5b"
+   $env:OLLAMA_TIMEOUT = "30"
+   .\INICIAR_SISTEMA.bat
+
+OLLAMA_MODEL pode ser alterada para outro modelo instalado, por exemplo qwen3.5:4b. Sem Ollama, consultas factuais suportadas continuam consultando o banco; perguntas abertas usam fallback analitico estruturado, que nao e resposta generativa. Nenhum modelo e baixado automaticamente. A geracao e limitada a 256 tokens e instrui o modelo a responder brevemente em portugues brasileiro sem expor raciocinio interno.
+
+SOLUCAO DE PROBLEMAS
+- Porta ocupada: acesse a instancia existente em http://127.0.0.1:8000 ou feche-a com Ctrl+C na janela correspondente.
+- Python ausente: instale Python 3.13 x64 e execute o BAT novamente.
+- Falha de dependencias: verifique Internet e consulte GUIA_INSTALACAO.md; o instalador usa apenas .venv local.
+- Graficos ou icones ausentes: verifique acesso aos CDNs no navegador.
+- Ollama indisponivel: o sistema pode iniciar sem ele; confira servico, modelo e OLLAMA_MODEL.
+- Dados demonstrativos alterados: feche o servidor e restaure sua copia propria do smart_capabilities.db.
+
+A interface e o backend sao servidos localmente. Nao exponha o servidor para a rede.

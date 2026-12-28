@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Capabilities V2 — Gestão Inteligente, ML & Process Mining</title>
+  
+  <!-- Tipografia Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Estilos Customizados -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+  <div class="app-layout">
+    
+    <!-- SIDEBAR DE NAVEGAÇÃO -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <div class="logo-icon">
+            <i data-lucide="cpu"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Smart Capabilities</span>
+            <span class="brand-badge">V2.0</span>
+          </div>
+        </div>
+        <div class="academic-tag">FAENG • Eng. de Computação</div>
+      </div>
+
+      <!-- Menu Principal -->
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="Navegação principal">
+        <div class="nav-section-label">VISÕES OPERACIONAIS</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <button class="nav-link active" data-tab="kanban" aria-current="page">
+              <i data-lucide="layout-grid"></i>
+              <span>Quadro Kanban Ágil</span>
+              <span class="badge-subtle text-primary">Jira/Planner</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>Dashboard Executivo</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="planning">
+              <i data-lucide="calendar-clock"></i>
+              <span>Planejamento & Alocação</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="ml-lab">
+              <i data-lucide="brain-circuit"></i>
+              <span>Laboratório de ML</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="process-mining">
+              <i data-lucide="git-merge"></i>
+              <span>Process Mining (Fluxo)</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="database">
+              <i data-lucide="database"></i>
+              <span>Explorador do Banco</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-tab="copilot">
+              <i data-lucide="bot"></i>
+              <span>Copiloto IA</span>
+              <span class="badge-subtle">Ollama</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-section-label">INFRAESTRUTURA & SAÚDE</div>
+        <div class="sidebar-status-box">
+          <div class="status-indicator-row">
+            <div class="status-dot online" id="status-dot-db"></div>
+            <span class="status-name">Banco de Dados:</span>
+            <span class="status-val" id="status-val-db">Conectando...</span>
+          </div>
+          <div class="status-indicator-row">
+            <div class="status-dot online" id="status-dot-ml"></div>
+            <span class="status-name">Modelo ML:</span>
+            <span class="status-val" id="status-val-ml">Carregando...</span>
+          </div>
+          <div class="status-indicator-row">
+            <div class="status-dot" id="status-dot-ai"></div>
+            <span class="status-name">Copiloto IA:</span>
+            <span class="status-val" id="status-val-ai">Verificando...</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Rodapé da Sidebar -->
+      <div class="sidebar-footer">
+        <div class="author-info">
+          <i data-lucide="graduation-cap"></i>
+          <div>
+            <div class="author-name">TCC Graduação</div>
+            <div class="author-sub">Fundação Santo André</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-content">
+      
+      <!-- HEADER DO TOPO -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-toggle" id="mobile-sidebar-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar-nav">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="header-title-box">
+            <h1 id="page-title">Quadro Kanban Ágil (Jira / Microsoft Planner)</h1>
+            <p class="header-subtitle" id="page-subtitle">Visualização de fluxo por colunas, limites de WIP e detecção de retrabalho</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="quick-stats-pill">
+            <span class="pill-item"><i data-lucide="folder-check"></i> <strong id="header-stat-projects">—</strong> Projetos</span>
+            <span class="pill-divider"></span>
+            <span class="pill-item"><i data-lucide="users"></i> <strong id="header-stat-team">8</strong> Especialistas</span>
+            <span class="pill-divider"></span>
+            <span class="pill-item"><i data-lucide="activity"></i> <strong id="header-stat-events">—</strong> Eventos</span>
+          </div>
+          <button class="btn btn-primary" id="btn-quick-new-plan">
+            <i data-lucide="plus"></i>
+            <span>Novo Planejamento</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CONTAINER DE ABAS DINÂMICAS -->
+      <div class="content-body">
+        
+        <!-- ======================================================== -->
+        <!-- ABA PRINCIPAL: QUADRO KANBAN ÁGIL (JIRA / PLANNER STYLE) -->
+        <!-- ======================================================== -->
+        <section class="tab-pane active" id="pane-kanban">
+          
+          <!-- Banner Acadêmico do Kanban -->
+          <div class="academic-banner">
+            <div class="banner-badge"><i data-lucide="layout-grid"></i> Gestão de Fluxo Ágil & WIP</div>
+            <div class="banner-content">
+              <strong>Quadro Kanban Integrado (Jira / Microsoft Planner):</strong> Visualização do fluxo operacional com <strong>Limites de WIP (Work In Progress)</strong> para prevenção ativa de sobrecarga e gargalos (<em>Kitamura & Savoretti, 2022</em>). Cada movimentação de cartão (arraste ou clique) persiste no banco relacional e alimenta o log de eventos do <strong>Process Mining</strong> (<em>Wik, 2025</em>).
+            </div>
+          </div>
+
+          <!-- Barra de Filtros Ágeis e Métricas do Board -->
+          <div class="kanban-toolbar card mb-4">
+            <div class="card-body">
+              <div class="kanban-toolbar-grid">
+                
+                <!-- Busca e Filtros Rápidos -->
+                <div class="toolbar-left">
+                  <div class="search-box-pill">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="kanban-search-input" placeholder="Buscar por tarefa, projeto ou responsável..." autocomplete="off" aria-label="Buscar tarefas por texto, projeto ou responsável">
+                  </div>
+
+                  <div class="filter-dropdown-group">
+                    <select id="kanban-filter-team" class="form-control-sm" aria-label="Filtrar tarefas por colaborador responsável">
+                      <option value="">Todos os Responsáveis</option>
+                      <!-- Populado via JS -->
+                    </select>
+
+                    <select id="kanban-filter-project" class="form-control-sm" aria-label="Filtrar tarefas por projeto">
+                      <option value="">Todos os Projetos</option>
+                      <!-- Populado via JS -->
+                    </select>
+                  </div>
+
+                  <button class="btn btn-sm btn-outline" id="btn-filter-high-risk">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>Apenas Alto Risco ML</span>
+                  </button>
+                </div>
+
+                <!-- Indicadores Ágeis & Ações -->
+                <div class="toolbar-right">
+                  <div class="wip-status-badge" id="kanban-wip-indicator">
+                    <span class="wip-dot green"></span>
+                    <span>WIP Ativo: <strong id="kanban-total-wip-val">0</strong> tarefas</span>
+                  </div>
+
+                  <button class="btn btn-sm btn-ghost" id="btn-refresh-kanban" title="Recarregar quadro" aria-label="Recarregar dados do quadro Kanban">
+                    <i data-lucide="refresh-cw"></i>
+                  </button>
+                  <button class="btn btn-sm btn-primary" id="btn-kanban-new-task">
+                    <i data-lucide="plus"></i>
+                    <span>Nova Tarefa</span>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Quadro de 4 Colunas Kanban com Drag and Drop -->
+          <div class="kanban-board-container">
+            
+            <!-- Coluna 1: Backlog / A Fazer -->
+            <div class="kanban-column" data-col="backlog">
+              <div class="kanban-column-header">
+                <div class="col-title-group">
+                  <div class="col-indicator backlog"></div>
+                  <h3 class="col-title">Backlog (A Fazer)</h3>
+                  <span class="col-count-pill" id="count-col-backlog">0</span>
+                </div>
+                <div class="col-actions">
+                  <button class="btn-icon-sm" title="Adicionar ao Backlog" id="btn-add-backlog-task" aria-label="Adicionar nova tarefa diretamente ao Backlog"><i data-lucide="plus"></i></button>
+                </div>
+              </div>
+              <div class="kanban-cards-dropzone" id="dropzone-backlog" data-status="Backlog">
+                <!-- Cards dinâmicos injetados via JS -->
+              </div>
+            </div>
+
+            <!-- Coluna 2: Em Andamento (In Progress com WIP Limit) -->
+            <div class="kanban-column" data-col="in_progress">
+              <div class="kanban-column-header">
+                <div class="col-title-group">
+                  <div class="col-indicator in-progress"></div>
+                  <h3 class="col-title">Em Andamento</h3>
+                  <span class="col-count-pill" id="count-col-in-progress">0</span>
+                </div>
+                <div class="col-wip-pill" id="wip-badge-in-progress" title="Limite recomendado de tarefas simultâneas (Kitamura & Savoretti, 2022)">
+                  WIP: <strong id="wip-ratio-in-progress">0/5</strong>
+                </div>
+              </div>
+              <div class="kanban-cards-dropzone" id="dropzone-in-progress" data-status="Em Andamento">
+                <!-- Cards dinâmicos injetados via JS -->
+              </div>
+            </div>
+
+            <!-- Coluna 3: Em Revisão / QA -->
+            <div class="kanban-column" data-col="review">
+              <div class="kanban-column-header">
+                <div class="col-title-group">
+                  <div class="col-indicator review"></div>
+                  <h3 class="col-title">Em Revisão / QA</h3>
+                  <span class="col-count-pill" id="count-col-review">0</span>
+                </div>
+                <div class="col-wip-pill" id="wip-badge-review" title="Code Review, Validação e Testes">
+                  WIP: <strong id="wip-ratio-review">0/4</strong>
+                </div>
+              </div>
+              <div class="kanban-cards-dropzone" id="dropzone-review" data-status="Em Revisão">
+                <!-- Cards dinâmicos injetados via JS -->
+              </div>
+            </div>
+
+            <!-- Coluna 4: Concluído / Deploy -->
+            <div class="kanban-column" data-col="done">
+              <div class="kanban-column-header">
+                <div class="col-title-group">
+                  <div class="col-indicator done"></div>
+                  <h3 class="col-title">Concluído / Deploy</h3>
+                  <span class="col-count-pill" id="count-col-done">0</span>
+                </div>
+                <span class="col-subtext">Entregas</span>
+              </div>
+              <div class="kanban-cards-dropzone" id="dropzone-done" data-status="Concluído">
+                <!-- Cards dinâmicos injetados via JS -->
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ======================================================== -->
+        <!-- ABA 2: DASHBOARD EXECUTIVO -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-dashboard">
+          
+          <!-- Banner Científico de Introdução -->
+          <div class="academic-banner">
+            <div class="banner-badge"><i data-lucide="award"></i> Artigos de Referência Integrados</div>
+            <div class="banner-content">
+              <strong>Arquitetura Prescritiva de Indústria 5.0:</strong> Este protótipo operacionaliza os conceitos de <em>Smart Capabilities</em> (Bueno, 2022), Despacho Heurístico por Menor Carga (Ahsan & Gunawan, 2010), Prevenção Ativa de Burnout (Kitamura & Savoretti, 2022) e Mineração de Processos (Wik, 2025; Mendes et al., 2018).
+            </div>
+          </div>
+
+          <!-- Métricas de Alto Nível -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Projetos no Banco</span>
+                <div class="kpi-icon blue"><i data-lucide="folder-kanban"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-total-projects">—</div>
+              <div class="kpi-footer text-success">
+                <i data-lucide="database"></i>
+                <span>Histórico persistido em 3NF</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Acurácia do Classificador (Holdout)</span>
+                <div class="kpi-icon green"><i data-lucide="target"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-accuracy">—</div>
+              <div class="kpi-footer text-success">
+                  <i data-lucide="trending-up"></i>
+                  <span id="kpi-accuracy-context">Acurácia do classificador no holdout</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Throughput Médio (Process Mining)</span>
+                <div class="kpi-icon amber"><i data-lucide="timer"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-throughput">4.8 <span class="unit">dias</span></div>
+              <div class="kpi-footer text-muted">
+                <i data-lucide="clock"></i>
+                <span>Lead time médio ponta-a-ponta</span>
+              </div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Taxa de Retrabalho Global</span>
+                <div class="kpi-icon red"><i data-lucide="rotate-ccw"></i></div>
+              </div>
+              <div class="kpi-value" id="kpi-rework">21.8%</div>
+              <div class="kpi-footer text-warning">
+                <i data-lucide="alert-triangle"></i>
+                <span>Loops em Revisão e Refatoração</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid Principal do Dashboard -->
+          <div class="two-col-grid mt-4">
+            
+            <!-- Coluna Esquerda: Capacidade da Equipe e Risco de Burnout -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title"><i data-lucide="users"></i> Capacidade da Equipe & Risco de Burnout</h2>
+                  <span class="card-subtitle">Monitoramento da carga semanal com teto de 40 horas (Kitamura & Savoretti, 2022)</span>
+                </div>
+                <button class="btn btn-sm btn-ghost" id="btn-refresh-team" title="Atualizar equipe" aria-label="Atualizar capacidade e carga da equipe">
+                  <i data-lucide="refresh-cw"></i>
+                </button>
+              </div>
+              <div class="card-body">
+                <div class="team-occupancy-list" id="dashboard-team-list">
+                  <!-- Carregado via JS -->
+                  <div class="loading-state">
+                    <div class="spinner"></div>
+                    <span>Carregando carga da equipe...</span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer-alert">
+                <i data-lucide="shield-check" class="text-success"></i>
+                <span>A heurística de despacho redistribui subtarefas automaticamente para preservar a saúde e evitar burnout.</span>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Projetos Recentes e Status -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title"><i data-lucide="clock"></i> Projetos Recentes Cadastrados</h2>
+                  <span class="card-subtitle">Últimos registros gerados e persistidos no banco de dados</span>
+                </div>
+                <button class="btn btn-sm btn-outline" data-tab="database">Ver Todos</button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="modern-table" id="dashboard-recent-projects-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Projeto</th>
+                        <th>Serviço</th>
+                        <th>Complexidade</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-recent-projects-body">
+                      <!-- Linhas dinâmicas -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- ABA 2: PLANEJAMENTO & ALOCAÇÃO INTELIGENTE -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-planning">
+          
+          <div class="planning-layout">
+            
+            <!-- FORMULÁRIO DE ENTRADA -->
+            <div class="card planning-form-card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title"><i data-lucide="sliders"></i> Parâmetros da Demanda</h2>
+                  <span class="card-subtitle">Configure as variáveis para inferência ML e despacho</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <form id="form-plan-project">
+                  
+                  <div class="form-group">
+                    <label for="plan-tipo-servico">Tipo de Serviço / Escopo</label>
+                    <select id="plan-tipo-servico" class="form-control" required>
+                      <option value="Site Institucional">Site Institucional (6 subtarefas • ~86h)</option>
+                      <option value="Landing Page">Landing Page (5 subtarefas • ~41h)</option>
+                      <option value="E-commerce">E-commerce (7 subtarefas • ~201h)</option>
+                      <option value="App Mobile MVP">App Mobile MVP (6 subtarefas • ~146h)</option>
+                      <option value="SaaS / Sistema Web">SaaS / Sistema Web (7 subtarefas • ~240h)</option>
+                      <option value="Integração de API">Integração de API (5 subtarefas • ~61h)</option>
+                      <option value="Manutenção de Software / Hotfix">Manutenção / Hotfix (5 subtarefas • ~28h)</option>
+                      <option value="Otimização de Performance / Refatoração">Otimização / Refatoração (5 subtarefas • ~60h)</option>
+                      <option value="Discovery Técnico / Consultoria">Discovery Técnico (5 subtarefas • ~38h)</option>
+                      <option value="Auditoria de QA e Segurança">Auditoria de QA e Segurança (6 subtarefas • ~76h)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="plan-nome-projeto">Nome do Projeto</label>
+                    <input type="text" id="plan-nome-projeto" class="form-control" placeholder="Ex: Portal Corporativo V2" value="Portal Corporativo V2" required>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="label-with-val">
+                      <label for="plan-complexidade">Complexidade Técnica (1 a 5)</label>
+                      <span class="val-badge" id="val-complexidade">3 - Média</span>
+                    </div>
+                    <input type="range" id="plan-complexidade" min="1" max="5" value="3" class="form-range">
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col">
+                      <label>Prioridade do Negócio</label>
+                      <div class="segmented-control" id="control-prioridade">
+                        <button type="button" class="segment-btn" data-val="1">1 - Baixa</button>
+                        <button type="button" class="segment-btn active" data-val="2">2 - Média</button>
+                        <button type="button" class="segment-btn" data-val="3">3 - Alta</button>
+                      </div>
+                    </div>
+
+                    <div class="form-group col">
+                      <label>Dependência Externa</label>
+                      <div class="segmented-control" id="control-dependencia">
+                        <button type="button" class="segment-btn active" data-val="0">Não (Interno)</button>
+                        <button type="button" class="segment-btn" data-val="1">Sim (Terceiros)</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col">
+                      <label for="plan-data-inicio">Data / Hora de Início</label>
+                      <input type="datetime-local" id="plan-data-inicio" class="form-control">
+                    </div>
+                    <div class="form-group col">
+                      <label for="plan-deadline">Deadline Desejado</label>
+                      <input type="date" id="plan-deadline" class="form-control" required>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-block btn-lg" id="btn-submit-plan">
+                    <i data-lucide="zap"></i>
+                    <span>Calcular Planejamento & Alocação</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- RESULTADO DO PLANEJAMENTO -->
+            <div class="planning-results-col">
+              
+              <!-- Cartões de Diagnóstico e Previsão ML -->
+              <div class="planning-summary-card card" id="planning-summary-box">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h3 class="card-title"><i data-lucide="check-circle-2"></i> Resultado da Inferência & Agendamento</h3>
+                    <span class="card-subtitle">Estimativa pelo modelo supervisionado com restrições operacionais</span>
+                  </div>
+                  <div class="status-pill" id="badge-deadline-status">
+                    <i data-lucide="clock"></i>
+                    <span>Aguardando cálculo</span>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <div class="summary-metrics-grid">
+                    <div class="metric-item">
+                      <span class="label">Prazo Estimado (ML)</span>
+                      <strong class="val" id="res-prazo-ml">-- dias</strong>
+                      <span class="sub">XGBoost/RF Regressor</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="label">Probabilidade de Atraso</span>
+                      <strong class="val" id="res-prob-atraso">--%</strong>
+                      <span class="sub" id="res-risco-tag">Risco: --</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="label">Data Final Prevista</span>
+                      <strong class="val" id="res-data-fim">--/--/----</strong>
+                      <span class="sub">Horário comercial (9h-18h)</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="label">Horas Totais</span>
+                      <strong class="val" id="res-horas-totais">-- h</strong>
+                      <span class="sub">Ajustadas por senioridade</span>
+                    </div>
+                  </div>
+
+                  <!-- Diagnóstico Prescritivo (Bueno, 2022) -->
+                  <div class="prescriptive-box mt-3" id="prescriptive-box">
+                    <div class="prescriptive-header">
+                      <i data-lucide="sparkles"></i>
+                      <strong>Diagnóstico Prescritivo (Bueno, 2022)</strong>
+                    </div>
+                    <ul class="prescriptive-list" id="prescriptive-list">
+                      <li>Aguardando submissão do planejamento para análise heurística.</li>
+                    </ul>
+                  </div>
+
+                  <!-- Gráfico de Burnout: Carga vs Capacidade -->
+                  <div class="chart-container mt-4">
+                    <div class="chart-header">
+                      <h4 class="chart-title">Alocação de Carga vs Teto Semanal (Kitamura & Savoretti, 2022)</h4>
+                      <span class="chart-legend-badge">Limite Seguro: 40h</span>
+                    </div>
+                    <div class="chart-canvas-wrapper">
+                      <canvas id="chart-burnout-planning"></canvas>
+                    </div>
+                  </div>
+
+                  <!-- Cronograma Detalhado (Gantt / Linha do Tempo de Tarefas) -->
+                  <div class="schedule-table-box mt-4">
+                    <div class="schedule-header">
+                      <h4 class="table-title"><i data-lucide="list-ordered"></i> Cronograma Detalhado de Tarefas Encadeadas</h4>
+                      <span class="badge-subtle">Respeita dependências seriais e especialidades</span>
+                    </div>
+                    <div class="table-responsive">
+                      <table class="modern-table" id="table-schedule">
+                        <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Atividade</th>
+                            <th>Cargo</th>
+                            <th>Senioridade</th>
+                            <th>Responsável</th>
+                            <th>Horas</th>
+                            <th>Início</th>
+                            <th>Término</th>
+                          </tr>
+                        </thead>
+                        <tbody id="table-schedule-body">
+                          <tr>
+                            <td colspan="8" class="text-center text-muted">Execute o planejamento para visualizar o cronograma.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- Botões de Ação Final -->
+                  <div class="planning-actions-bar mt-4">
+                    <button class="btn btn-outline" id="btn-export-csv" disabled>
+                      <i data-lucide="download"></i>
+                      <span>Exportar CSV (Jira / DevOps)</span>
+                    </button>
+                    <button class="btn btn-success" id="btn-save-project" disabled>
+                      <i data-lucide="save"></i>
+                      <span>Gravar Projeto no Banco Relacional</span>
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- ABA 3: LABORATÓRIO DE MACHINE LEARNING -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-ml-lab">
+          
+          <div class="ml-benchmark-header card mb-4">
+            <div class="card-body">
+              <div class="benchmark-info-row">
+                <div class="info-block">
+                  <span class="label">Modelo Vencedor do Torneio</span>
+                  <div class="model-badge">
+                    <i data-lucide="trophy" class="text-warning"></i>
+                    <strong id="ml-best-model-name">—</strong>
+                  </div>
+                </div>
+                <div class="info-block">
+                  <span class="label">Acurácia (holdout de teste)</span>
+                  <strong class="metric-highlight text-success" id="ml-best-accuracy">—</strong>
+                </div>
+                <div class="info-block">
+                  <span class="label">F1 binário (atraso)</span>
+                  <strong class="metric-highlight text-primary" id="ml-best-f1">—</strong>
+                </div>
+                <div class="info-block">
+                  <span class="label">MAE (Erro Absoluto Médio)</span>
+                  <strong class="metric-highlight text-info" id="ml-mae-reduction">—</strong>
+                </div>
+              </div>
+              <div class="benchmark-description mt-3">
+                <i data-lucide="info"></i>
+                <span id="ml-benchmark-status">Carregando métricas do bundle de avaliação (holdout estratificado de 25%).</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulador Interativo de Risco ML -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title"><i data-lucide="cpu"></i> Simulador Interativo de Risco de Atraso</h3>
+                <span class="card-subtitle">Teste a sensibilidade do modelo em tempo real ajustando os hiperparâmetros de entrada</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="simulator-grid">
+                
+                <div class="simulator-controls">
+                  <div class="form-group">
+                    <label for="sim-servico">Tipo de Serviço</label>
+                    <select id="sim-servico" class="form-control">
+                      <option value="Site Institucional">Site Institucional</option>
+                      <option value="Landing Page">Landing Page</option>
+                      <option value="E-commerce">E-commerce</option>
+                      <option value="App Mobile MVP">App Mobile MVP</option>
+                      <option value="SaaS / Sistema Web">SaaS / Sistema Web</option>
+                      <option value="Integração de API">Integração de API</option>
+                      <option value="Manutenção de Software / Hotfix">Manutenção de Software</option>
+                    </select>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col">
+                      <div class="label-with-val">
+                        <label for="sim-comp">Complexidade (1-5)</label>
+                        <span class="val-badge" id="sim-val-comp">3</span>
+                      </div>
+                      <input type="range" id="sim-comp" min="1" max="5" value="3" class="form-range">
+                    </div>
+                    <div class="form-group col">
+                      <div class="label-with-val">
+                        <label for="sim-ocup">Ocupação da Equipe</label>
+                        <span class="val-badge" id="sim-val-ocup">75%</span>
+                      </div>
+                      <input type="range" id="sim-ocup" min="20" max="150" value="75" class="form-range">
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col">
+                      <div class="label-with-val">
+                        <label for="sim-exp">Experiência Média (1-5)</label>
+                        <span class="val-badge" id="sim-val-exp">3.8</span>
+                      </div>
+                      <input type="range" id="sim-exp" min="1" max="5" step="0.1" value="3.8" class="form-range">
+                    </div>
+                    <div class="form-group col">
+                      <div class="label-with-val">
+                        <label for="sim-tam">Tamanho da Equipe</label>
+                        <span class="val-badge" id="sim-val-tam">6</span>
+                      </div>
+                      <input type="range" id="sim-tam" min="2" max="15" value="6" class="form-range">
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group col">
+                      <label for="sim-dep">Dependência Externa</label>
+                      <select id="sim-dep" class="form-control">
+                        <option value="0">Não (Apenas time interno)</option>
+                        <option value="1">Sim (Bloqueios de clientes/APIs)</option>
+                      </select>
+                    </div>
+                    <div class="form-group col">
+                      <label for="sim-prio">Prioridade</label>
+                      <select id="sim-prio" class="form-control">
+                        <option value="1">1 - Baixa</option>
+                        <option value="2" selected>2 - Média</option>
+                        <option value="3">3 - Alta</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="simulator-display">
+                  <div class="gauge-box">
+                    <div class="gauge-label">PROBABILIDADE DE ATRASO</div>
+                    <div class="gauge-value" id="sim-prob-display">24.5%</div>
+                    <div class="risk-badge badge-success" id="sim-risk-badge">Risco Baixo</div>
+                    <div class="gauge-days-box mt-3">
+                      <span class="days-label">Prazo Estimado pelo Modelo:</span>
+                <strong class="days-val" id="sim-days-display">—</strong>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Dinâmico de Inferência ML em Tempo Real (Demandas Ativas) -->
+          <div class="card mb-4" id="card-live-ml-monitoring">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="card-title-group">
+                <h3 class="card-title"><i data-lucide="activity"></i> Resumo de Risco e Esforço das Demandas do Kanban</h3>
+                <span class="card-subtitle">Risco associado às previsões dos projetos e horas estimadas nas tarefas ativas. Sem previsão registrada, o Kanban aplica seu valor padrão.</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge badge-primary" id="live-ml-status-badge"><i data-lucide="sparkles" style="width:12px;height:12px;display:inline;"></i> Dados do Kanban</span>
+                <button class="btn btn-sm btn-ghost" id="btn-refresh-live-ml" title="Atualizar Métricas de IA"><i data-lucide="refresh-cw"></i></button>
+              </div>
+            </div>
+            <div class="card-body">
+              <!-- Placeholder para quando não houver demandas -->
+              <div id="live-ml-empty-state" class="text-center py-5" style="display:none;">
+                <div class="mb-3" style="font-size: 36px;">🤖</div>
+                <h4 style="font-size: 16px; font-weight: 600;" class="mb-2">Aguardando Primeiras Demandas no Banco</h4>
+                <p class="text-muted mb-4" style="max-width: 520px; margin: 0 auto; font-size: 13px;">
+                  O banco de dados foi iniciado limpo. Conforme você adicionar demandas no <strong>Quadro Kanban</strong> ou simular escopos no <strong>Planejamento</strong>, o modelo de Machine Learning calculará os riscos e este painel desenhará os gráficos dinâmicos instantaneamente.
+                </p>
+                <button class="btn btn-primary btn-sm" onclick="switchTab('kanban'); openPlannerModal();">
+                  <i data-lucide="plus"></i> Criar Demanda com IA no Kanban
+                </button>
+              </div>
+
+              <!-- Conteúdo com gráficos dinâmicos -->
+              <div id="live-ml-content" style="display:block;">
+                <!-- Mini KPIs -->
+                <div class="kpi-grid mb-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                  <div class="kpi-card p-3">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Demandas Ativas no Kanban</span>
+                      <div class="kpi-icon blue"><i data-lucide="layers"></i></div>
+                    </div>
+                    <div class="kpi-value" id="live-ml-total-tasks" style="font-size:22px;">0</div>
+                  <div class="kpi-footer text-muted"><span>Tarefas ativas incluídas</span></div>
+                  </div>
+                  <div class="kpi-card p-3">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Probabilidade Média Associada</span>
+                      <div class="kpi-icon amber"><i data-lucide="alert-triangle"></i></div>
+                    </div>
+                    <div class="kpi-value" id="live-ml-avg-prob" style="font-size:22px;">0%</div>
+                    <div class="kpi-footer text-muted"><span>Probabilidade média de atraso</span></div>
+                  </div>
+                  <div class="kpi-card p-3">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Demandas em Alto Risco</span>
+                      <div class="kpi-icon red"><i data-lucide="flame"></i></div>
+                    </div>
+                    <div class="kpi-value text-danger" id="live-ml-high-risk-count" style="font-size:22px;">0</div>
+                    <div class="kpi-footer text-muted"><span>Classificadas como risco alto</span></div>
+                  </div>
+                  <div class="kpi-card p-3">
+                    <div class="kpi-header">
+                      <span class="kpi-title">Total Horas Estimadas</span>
+                      <div class="kpi-icon green"><i data-lucide="clock"></i></div>
+                    </div>
+                    <div class="kpi-value" id="live-ml-total-hours" style="font-size:22px;">0h</div>
+                    <div class="kpi-footer text-muted"><span>Esforço acumulado da equipe</span></div>
+                  </div>
+                </div>
+
+                <!-- Grid de 2 gráficos dinâmicos -->
+                <div class="two-col-grid" style="gap: 20px;">
+                  <!-- Gráfico 1: Distribuição de Risco -->
+                  <div class="card p-3" style="background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e2e8f0);">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <strong style="font-size: 13px;"><i data-lucide="pie-chart" style="width:14px;height:14px;display:inline;"></i> Risco do Projeto Associado às Demandas</strong>
+                      <span class="text-muted" style="font-size: 11px;">Previsão associada ao projeto</span>
+                    </div>
+                    <div style="height: 240px; position: relative;">
+                      <canvas id="chart-live-ml-risk"></canvas>
+                    </div>
+                  </div>
+
+                  <!-- Gráfico 2: Carga Horária por Cargo/Especialidade -->
+                  <div class="card p-3" style="background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e2e8f0);">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <strong style="font-size: 13px;"><i data-lucide="bar-chart-2" style="width:14px;height:14px;display:inline;"></i> Horas Estimadas por Perfil Técnico</strong>
+                      <span class="text-muted" style="font-size: 11px;">Estimativas das tarefas</span>
+                    </div>
+                    <div style="height: 240px; position: relative;">
+                      <canvas id="chart-live-ml-workload"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Galeria de Gráficos Científicos do TCC -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title"><i data-lucide="image"></i> Galeria de Evidências Científicas & Gráficos do TCC</h3>
+                <span class="card-subtitle">6 figuras analíticas em alta resolução salvas na pasta <code>graficos_tcc/</code></span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="scientific-gallery-grid" id="scientific-gallery">
+                <!-- Preenchido dinamicamente via JS -->
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- ABA 4: PROCESS MINING (MINERAÇÃO DE PROCESSOS) -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-process-mining">
+          
+          <!-- Seletor de Dataset (Software House vs BPI Challenge 2019) -->
+          <div class="dataset-switcher-bar card mb-4">
+            <div class="card-body d-flex-between">
+              <div class="dataset-info">
+                <span class="label">FONTE DE DADOS ANALISADA:</span>
+                <h3 class="dataset-title" id="pm-dataset-name">Carregando Process Mining…</h3>
+                <span class="dataset-meta" id="pm-dataset-meta" aria-live="polite">Aguardando dados da fonte selecionada.</span>
+              </div>
+              <div class="dataset-toggle-group">
+                <button class="btn btn-outline active" id="btn-pm-sh" data-source="software_house">
+                  <i data-lucide="code-2"></i>
+                  <span>Software House (Interno)</span>
+                </button>
+                <button class="btn btn-outline" id="btn-pm-bpi" data-source="bpi">
+                  <i data-lucide="globe"></i>
+                  <span>BPI Challenge 2019 (Log Real)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Métricas de Mineração de Processos -->
+          <div class="kpi-grid mb-4">
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Casos Analisados</span>
+                <div class="kpi-icon blue"><i data-lucide="folder-check"></i></div>
+              </div>
+              <div class="kpi-value" id="pm-kpi-cases">—</div>
+              <div class="kpi-footer text-muted">Projetos / Processos</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Lead Time Médio</span>
+                <div class="kpi-icon amber"><i data-lucide="clock"></i></div>
+              </div>
+              <div class="kpi-value" id="pm-kpi-leadtime">—</div>
+              <div class="kpi-footer text-muted" id="pm-kpi-leadtime-days">—</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Estágio Gargalo Crítico</span>
+                <div class="kpi-icon red"><i data-lucide="alert-octagon"></i></div>
+              </div>
+              <div class="kpi-value font-sm" id="pm-kpi-bottleneck">—</div>
+              <div class="kpi-footer text-danger">Maior tempo médio de retenção</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-title">Taxa de Retrabalho</span>
+                <div class="kpi-icon purple"><i data-lucide="repeat"></i></div>
+              </div>
+              <div class="kpi-value" id="pm-kpi-rework">—</div>
+              <div class="kpi-footer text-warning">Casos com reabertura de etapa</div>
+            </div>
+          </div>
+
+          <!-- Diagrama de Fluxo (Directly-Follows Graph) e Duração de Estágios -->
+          <div class="two-col-grid mb-4">
+            
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title"><i data-lucide="bar-chart-2"></i> Duração Média por Estágio / Atividade</h3>
+                  <span class="card-subtitle">Tempo de execução medido a partir dos carimbos de data/hora</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-canvas-wrapper" style="min-height: 280px;">
+                  <canvas id="chart-pm-stages"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h3 class="card-title"><i data-lucide="arrow-right-left"></i> Transições Diretas (Directly-Follows)</h3>
+                  <span class="card-subtitle">Frequência e tempo médio de espera nas filas de transição</span>
+                </div>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive" style="max-height: 290px; overflow-y: auto;">
+                  <table class="modern-table">
+                    <thead>
+                      <tr>
+                        <th>De</th>
+                        <th>Para</th>
+                        <th>Frequência</th>
+                        <th>Espera Média</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pm-transitions-body">
+                      <!-- Linhas dinâmicas -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Código e Visualização do Grafo de Processo (Mermaid / DFG) -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3 class="card-title"><i data-lucide="workflow"></i> Representação do Grafo de Processos (DFG)</h3>
+                <span class="card-subtitle">Mapeamento de desvios e rotas conforme Wik (2025)</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="dfg-visual-container" id="dfg-visual-container">
+                <!-- Renderizado pelo Mermaid ou nós estilizados -->
+                <div class="dfg-flow-nodes" id="dfg-nodes-row"></div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- ABA 5: EXPLORADOR DO BANCO DE DADOS -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-database">
+          
+          <div class="card mb-4">
+            <div class="card-body d-flex-between">
+              <div class="db-details">
+                <div class="db-title-row">
+                  <i data-lucide="database" class="text-primary"></i>
+                  <h3 class="db-title">Banco Relacional em 3ª Forma Normal (3NF)</h3>
+                </div>
+                <div class="db-meta-tags mt-1">
+                  <span class="meta-tag" id="db-type-badge"><i data-lucide="server"></i> SQLite (Local)</span>
+                  <span class="meta-tag"><i data-lucide="check-circle"></i> Integridade Referencial Ativa</span>
+                  <span class="meta-tag"><i data-lucide="layers"></i> 7 Tabelas Relacionais</span>
+                </div>
+              </div>
+              <div class="db-search-box">
+                <i data-lucide="search"></i>
+                <input type="text" id="db-search-input" placeholder="Buscar nesta tabela..." class="form-control">
+              </div>
+            </div>
+
+            <!-- Barra de Ações Rápidas do Banco de Dados -->
+            <div class="db-actions-strip border-t pt-3 mt-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <button class="btn btn-primary btn-sm" id="btn-db-add-collaborator">
+                  <i data-lucide="user-plus"></i>
+                  <span>+ Nova Pessoa (Colaborador)</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" id="btn-db-add-column">
+                  <i data-lucide="columns"></i>
+                  <span>+ Adicionar Campo (Coluna)</span>
+                </button>
+                <button class="btn btn-outline btn-sm" id="btn-toggle-sql-console">
+                  <i data-lucide="terminal"></i>
+                  <span>Console SQL Interativo</span>
+                </button>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-ghost btn-sm" id="btn-refresh-db" title="Recarregar dados do banco">
+                  <i data-lucide="rotate-cw"></i>
+                  <span>Atualizar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Painel Colapsável: Console SQL Interativo -->
+            <div class="sql-console-panel mt-3" id="db-sql-console-panel" style="display: none;">
+              <div class="sql-console-header d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <i data-lucide="terminal" class="text-primary" style="width:16px;height:16px;"></i>
+                  <strong style="font-size:13px;">Editor & Executor SQL em Tempo Real</strong>
+                  <span class="badge badge-subtle">DDL / DML / DQL</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                  <select id="db-sql-presets" class="form-control form-control-sm" style="width: 260px;">
+                    <option value="">-- Carregar Template de Query --</option>
+                    <option value="SELECT id, nome, cargo, senioridade, capacidade_horas_semana, especialidades, ativo FROM colaboradores;">Listar todos os colaboradores</option>
+                    <option value="SELECT status, count(*) as total FROM tarefas GROUP BY status;">Contar tarefas por status</option>
+                    <option value="SELECT p.nome, count(t.id) as total_tarefas FROM projetos p LEFT JOIN tarefas t ON t.projeto_id = p.id GROUP BY p.id ORDER BY total_tarefas DESC LIMIT 10;">Top 10 projetos com mais tarefas</option>
+                    <option value="SELECT id, atividade, cargo, estimativa_horas, status FROM tarefas WHERE prioridade = 3 ORDER BY id DESC LIMIT 15;">Tarefas Urgentes / Críticas</option>
+                    <option value="PRAGMA table_info(colaboradores);">Inspecionar colunas de colaboradores</option>
+                    <option value="PRAGMA table_info(tarefas);">Inspecionar colunas de tarefas</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" id="btn-db-run-sql">
+                    <i data-lucide="play"></i> Executar Query
+                  </button>
+                </div>
+              </div>
+              <textarea id="db-sql-input" class="form-control sql-textarea" rows="3" placeholder="Digite sua consulta SQL aqui (ex: SELECT * FROM colaboradores WHERE ativo = 1)..."></textarea>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <small class="text-muted"><i data-lucide="info" style="width:12px;height:12px;"></i> Suporta comandos SELECT, INSERT, UPDATE, DELETE e ALTER TABLE.</small>
+                <span id="db-sql-status" class="text-muted" style="font-size:12px;"></span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tabela com Seletor de Abas Internas -->
+          <div class="card">
+            <div class="card-header border-b-0 pb-0">
+              <div class="table-tabs" id="db-table-tabs">
+                <button class="table-tab active" data-table="projetos">
+                  <i data-lucide="folder"></i>
+                  <span>Projetos (<span id="count-tab-projetos">—</span>)</span>
+                </button>
+                <button class="table-tab" data-table="tarefas">
+                  <i data-lucide="check-square"></i>
+                  <span>Tarefas (<span id="count-tab-tarefas">2.263</span>)</span>
+                </button>
+                <button class="table-tab" data-table="colaboradores">
+                  <i data-lucide="users"></i>
+                  <span>Colaboradores (<span id="count-tab-colaboradores">8</span>)</span>
+                </button>
+                <button class="table-tab" data-table="eventos">
+                  <i data-lucide="activity"></i>
+                  <span>Eventos (<span id="count-tab-eventos">—</span>)</span>
+                </button>
+                <button class="table-tab" data-table="previsoes">
+                  <i data-lucide="cpu"></i>
+                  <span>Previsões ML</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-body p-0">
+              <div class="table-responsive" style="max-height: 520px; overflow-y: auto;">
+                <table class="modern-table" id="db-explorer-table">
+                  <thead id="db-explorer-thead">
+                    <!-- Dinâmico -->
+                  </thead>
+                  <tbody id="db-explorer-tbody">
+                    <!-- Dinâmico -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-footer-alert text-muted">
+              <i data-lucide="info"></i>
+              <span>Exibindo os registros mais recentes gravados pelo sistema. A persistência híbrida garante portabilidade local e conexão PostgreSQL corporativa.</span>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- ABA 6: COPILOTO IA (OLLAMA) -->
+        <!-- ======================================================== -->
+        <section class="tab-pane" id="pane-copilot">
+          
+          <div class="copilot-layout card">
+            
+            <div class="copilot-header">
+              <div class="copilot-title-group">
+                <div class="ai-avatar">
+                  <i data-lucide="bot"></i>
+                </div>
+                <div>
+                  <h3 class="copilot-name">Copiloto de Gestão Inteligente</h3>
+                  <span class="copilot-subtitle" id="copilot-engine-label">Conectado ao Ollama (Local LLM) com fallback analítico estruturado</span>
+                </div>
+              </div>
+              <div class="ai-badge-pill" id="copilot-status-pill">
+                <div class="status-dot online"></div>
+                <span>Ativo</span>
+              </div>
+            </div>
+
+            <!-- Sugestões Rápidas de Perguntas -->
+            <div class="copilot-suggestions">
+              <span class="suggestions-label">Perguntas Rápidas:</span>
+              <button class="chip-btn" data-prompt="Quais são os principais fatores que aumentam o risco de atraso nos projetos?">
+                Fatores de Atraso
+              </button>
+              <button class="chip-btn" data-prompt="Como o sistema previne o burnout de acordo com Kitamura & Savoretti (2022)?">
+                Prevenção de Burnout
+              </button>
+              <button class="chip-btn" data-prompt="Qual a diferença de performance entre o Random Forest e o XGBoost no benchmark?">
+                Benchmark ML
+              </button>
+              <button class="chip-btn" data-prompt="O que o Process Mining identificou sobre os gargalos do fluxo operacional?">
+                Gargalos do Process Mining
+              </button>
+            </div>
+
+            <!-- Janela de Mensagens do Chat -->
+            <div class="chat-messages-box" id="chat-messages">
+              <div class="message-bubble bot">
+                <div class="bubble-sender">
+                  <i data-lucide="bot"></i>
+                  <span>Copiloto Smart Capabilities</span>
+                </div>
+                <div class="bubble-text">
+                  Olá! Sou o seu copiloto de gestão de capacidade. Posso analisar cronogramas, interpretar o risco de atraso calculado pelo modelo preditivo, explicar o diagnóstico de burnout da equipe ou detalhar as métricas de Process Mining. Em que posso te ajudar hoje?
+                </div>
+                <div class="bubble-time">Agora</div>
+              </div>
+            </div>
+
+            <!-- Barra de Entrada de Mensagem -->
+            <div class="chat-input-bar">
+              <input type="text" id="chat-input" class="form-control" placeholder="Digite sua pergunta sobre prazos, capacidade ou dados..." autocomplete="off" aria-label="Digite sua pergunta para o Copiloto IA">
+              <button class="btn btn-primary" id="btn-send-chat">
+                <i data-lucide="send"></i>
+                <span>Enviar</span>
+              </button>
+            </div>
+
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL DE VISUALIZAÇÃO DE IMAGEM (LIGHTBOX) -->
+  <div class="modal-backdrop" id="image-modal" role="dialog" aria-modal="true" aria-labelledby="modal-image-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h4 class="modal-title" id="modal-image-title">Gráfico Científico</h4>
+        <button class="btn-close" id="btn-close-modal" aria-label="Fechar visualização de imagem"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="" alt="Gráfico" id="modal-image-src" class="modal-img-preview">
+        <p class="modal-caption mt-3" id="modal-image-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALHADO ESTILO MICROSOFT PLANNER -->
+  <div class="modal-backdrop" id="modal-planner-task" role="dialog" aria-modal="true" aria-labelledby="planner-task-id-badge">
+    <div class="modal-dialog planner-dialog">
+      
+      <!-- Cabeçalho do Planner -->
+      <div class="planner-header">
+        <div class="planner-breadcrumb">
+          <span id="planner-project-breadcrumb">Projeto Ativo</span>
+          <span class="sep">/</span>
+          <span id="planner-task-id-badge">#Nova Demanda</span>
+        </div>
+        <div class="planner-header-actions">
+          <button class="btn-icon-ghost" id="btn-close-planner-modal" title="Fechar (Esc)" aria-label="Fechar detalhes da demanda"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+
+      <div class="planner-body">
+        <form id="form-planner-task">
+          <input type="hidden" id="planner-task-id" value="">
+
+          <!-- Título Amplo Editável do Planner -->
+          <div class="planner-title-row">
+            <input type="text" id="planner-title" class="planner-title-input" placeholder="Título da demanda / tarefa..." required autocomplete="off" aria-label="Título da demanda">
+          </div>
+
+          <!-- Linha de Ação Rápida e Categoria -->
+          <div class="planner-action-bar">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-planner-quick-action">
+              <i data-lucide="play"></i> <span id="planner-quick-action-text">Iniciar Tarefa</span>
+            </button>
+            <span class="planner-category-badge" id="planner-category-badge">
+              <i data-lucide="layers" style="width:12px;height:12px;"></i>
+              <span id="planner-role-text">Dev Frontend (Pleno)</span>
+            </span>
+          </div>
+
+          <!-- Linha do Responsável com Avatar e Etiquetas -->
+          <div class="planner-meta-strip">
+            <div class="planner-assignee-box">
+              <div class="planner-avatar" id="planner-avatar-preview">?</div>
+              <div class="planner-assignee-select-wrap">
+                <label for="planner-assignee">Atribuído a</label>
+                <select id="planner-assignee" class="form-control form-control-sm">
+                  <option value="">-- Não Atribuído --</option>
+                  <!-- Opções preenchidas via JS -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Etiquetas / Labels do Planner -->
+            <div class="planner-labels-box">
+              <label>Etiquetas</label>
+              <div class="planner-labels-list" id="planner-labels-list">
+                <span class="planner-label-tag blue" data-tag="Frontend">Frontend</span>
+                <span class="planner-label-tag purple" data-tag="Feature">Feature</span>
+                <span class="planner-label-tag amber" data-tag="Sprint 1">Sprint 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Assistência Inteligente ML (Smart Capabilities Assistant) -->
+          <div class="planner-ml-card">
+            <div class="planner-ml-header">
+              <div class="d-flex align-items-center gap-2">
+                <div class="planner-ml-icon"><i data-lucide="sparkles"></i></div>
+                <div>
+                  <strong style="font-size:13px;">Assistente Preditivo ML & Despacho Heurístico</strong>
+                  <div class="text-muted" style="font-size:11px;">Preenchimento inteligente baseado em 400 projetos históricos e modelos XGBoost / Random Forest</div>
+                </div>
+              </div>
+              <button type="button" class="btn-smart-fill" id="btn-trigger-smart-fill" title="Preencher automaticamente responsável, horas, data de entrega e checklist com base no título e complexidade">
+                <i data-lucide="wand-2"></i> ✨ Preencher com Inteligência ML
+              </button>
+            </div>
+            
+            <div class="planner-ml-metrics-row" id="planner-ml-metrics" style="display:none;">
+              <div class="ml-metric-pill">
+                <span class="lbl">Risco de Atraso ML:</span>
+                <strong id="planner-ml-risk-val" class="text-success">Baixo (18%)</strong>
+              </div>
+              <div class="ml-metric-pill">
+                <span class="lbl">Prazo Previsto:</span>
+                <strong id="planner-ml-days-val">3.5 dias úteis</strong>
+              </div>
+              <div class="ml-metric-pill">
+                <span class="lbl">Carga Alocada:</span>
+                <strong id="planner-ml-workload-val">16h / 40h (Seguro)</strong>
+              </div>
+            </div>
+
+            <div class="planner-ml-diagnosis-text" id="planner-ml-diagnosis" style="display:none;"></div>
+          </div>
+
+          <!-- Grid de Propriedades do Microsoft Planner (3 Colunas x 2 Linhas) -->
+          <div class="planner-props-grid">
+            
+            <!-- Bucket / Coluna -->
+            <div class="planner-prop-field">
+              <label for="planner-bucket"><i data-lucide="kanban" style="width:12px;height:12px;"></i> Bucket (Coluna)</label>
+              <select id="planner-bucket" class="form-control form-control-sm">
+                <option value="Backlog">Backlog (A Fazer)</option>
+                <option value="Em Andamento">Em Andamento</option>
+                <option value="Em Revisão">Em Revisão / QA</option>
+                <option value="Concluído">Concluído</option>
+              </select>
+            </div>
+
+            <!-- Progresso -->
+            <div class="planner-prop-field">
+              <label for="planner-progress"><i data-lucide="pie-chart" style="width:12px;height:12px;"></i> Progresso</label>
+              <select id="planner-progress" class="form-control form-control-sm">
+                <option value="0">Não iniciado (0%)</option>
+                <option value="50">Em andamento (50%)</option>
+                <option value="100">Concluído (100%)</option>
+              </select>
+            </div>
+
+            <!-- Prioridade -->
+            <div class="planner-prop-field">
+              <label for="planner-priority"><i data-lucide="alert-circle" style="width:12px;height:12px;"></i> Prioridade</label>
+              <select id="planner-priority" class="form-control form-control-sm">
+                <option value="1">Baixa</option>
+                <option value="2" selected>Média</option>
+                <option value="3">Urgente / Crítica</option>
+              </select>
+            </div>
+
+            <!-- Projeto Associado -->
+            <div class="planner-prop-field">
+              <label for="planner-project"><i data-lucide="folder" style="width:12px;height:12px;"></i> Projeto</label>
+              <select id="planner-project" class="form-control form-control-sm" required>
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+
+            <!-- Data de Início (Start Date) -->
+            <div class="planner-prop-field">
+              <label for="planner-start-date"><i data-lucide="calendar" style="width:12px;height:12px;"></i> Data de Início</label>
+              <input type="datetime-local" id="planner-start-date" class="form-control form-control-sm">
+            </div>
+
+            <!-- Data de Entrega (Due Date - Calculada por ML) -->
+            <div class="planner-prop-field highlight-due-date">
+              <label for="planner-due-date"><i data-lucide="calendar-check" style="width:12px;height:12px;"></i> Data de Entrega (ML)</label>
+              <input type="datetime-local" id="planner-due-date" class="form-control form-control-sm">
+            </div>
+
+            <!-- Complexidade (1 a 5) -->
+            <div class="planner-prop-field">
+              <label for="planner-complexity"><i data-lucide="sliders" style="width:12px;height:12px;"></i> Complexidade (1-5)</label>
+              <select id="planner-complexity" class="form-control form-control-sm">
+                <option value="1">1 - Muito Baixa</option>
+                <option value="2">2 - Baixa</option>
+                <option value="3" selected>3 - Média</option>
+                <option value="4">4 - Alta</option>
+                <option value="5">5 - Muito Alta</option>
+              </select>
+            </div>
+
+            <!-- Estimativa de Horas -->
+            <div class="planner-prop-field">
+              <label for="planner-hours"><i data-lucide="clock" style="width:12px;height:12px;"></i> Estimativa (Horas)</label>
+              <input type="number" id="planner-hours" class="form-control form-control-sm" value="8" min="1" max="120" step="0.5" required>
+            </div>
+
+          </div>
+
+          <!-- Anotações / Descrição (Notes) -->
+          <div class="planner-section mt-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="section-label" for="planner-notes"><i data-lucide="file-text" style="width:12px;height:12px;"></i> Anotações / Descrição</label>
+              <label class="planner-checkbox-label">
+                <input type="checkbox" id="planner-show-on-card" checked> Exibir no cartão
+              </label>
+            </div>
+            <textarea id="planner-notes" class="form-control planner-notes-textarea" rows="3" placeholder="Insira especificações técnicas, contexto da demanda ou critérios de aceite..."></textarea>
+          </div>
+
+          <!-- Lista de Verificação (Checklist estilo Planner) -->
+          <div class="planner-section mt-3">
+            <label class="section-label" for="planner-new-item-input"><i data-lucide="check-square" style="width:12px;height:12px;"></i> Lista de Verificação (Checklist)</label>
+            <div class="planner-checklist-wrap" id="planner-checklist-container">
+              <!-- Itens de verificação injetados via JS -->
+            </div>
+            <div class="planner-add-checklist-row">
+              <input type="text" id="planner-new-item-input" class="form-control form-control-sm" placeholder="+ Adicionar um item de verificação e pressionar Enter..." aria-label="Adicionar item à lista de verificação">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-checklist-item"><i data-lucide="plus"></i> Adicionar</button>
+            </div>
+          </div>
+
+          <!-- Rodapé de Ações do Modal -->
+          <div class="planner-footer mt-4">
+            <div class="left-actions">
+              <button type="button" class="btn btn-outline-danger btn-sm" id="btn-delete-planner-task" style="display:none;">
+                <i data-lucide="trash-2"></i> Excluir
+              </button>
+            </div>
+            <div class="right-actions d-flex gap-2">
+              <button type="button" class="btn btn-outline" id="btn-cancel-planner-modal">Cancelar</button>
+              <button type="submit" class="btn btn-primary" id="btn-save-planner-task"><i data-lucide="check"></i> Salvar no Quadro</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: CADASTRAR NOVO COLABORADOR / PESSOA -->
+  <div class="modal-backdrop" id="modal-add-collaborator" role="dialog" aria-modal="true" aria-labelledby="modal-collaborator-title">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <i data-lucide="user-plus" class="text-primary"></i>
+          <h4 class="modal-title" id="modal-collaborator-title">Cadastrar Novo Colaborador (Pessoa)</h4>
+        </div>
+        <button class="btn-close" id="btn-close-colab-modal" aria-label="Fechar cadastro de colaborador"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-collaborator">
+          <input type="hidden" id="colab-id" value="">
+          
+          <div class="form-group mb-3">
+            <label for="colab-nome">Nome Completo *</label>
+            <input type="text" id="colab-nome" class="form-control" placeholder="Ex: Mariana Souza" required autocomplete="off">
+          </div>
+
+          <div class="form-row mb-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="colab-cargo">Cargo / Papel *</label>
+              <select id="colab-cargo" class="form-control" required>
+                <option value="Dev Frontend">Dev Frontend</option>
+                <option value="Dev Backend">Dev Backend</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+                <option value="QA">QA / Testes</option>
+                <option value="Product Manager">Product Manager</option>
+                <option value="DevOps / Cloud">DevOps / Cloud</option>
+                <option value="Data Engineer">Data Engineer</option>
+                <option value="Arquiteto de Software">Arquiteto de Software</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="colab-senioridade">Senioridade *</label>
+              <select id="colab-senioridade" class="form-control" required>
+                <option value="Junior">Junior</option>
+                <option value="Pleno" selected>Pleno</option>
+                <option value="Senior">Senior</option>
+                <option value="Especialista">Especialista</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row mb-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="colab-experiencia">Experiência (1.0 a 5.0)</label>
+              <input type="number" id="colab-experiencia" class="form-control" min="1.0" max="5.0" step="0.1" value="3.5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="colab-capacidade">Capacidade (Horas/Semana)</label>
+              <input type="number" id="colab-capacidade" class="form-control" min="10" max="60" step="1" value="40" required>
+            </div>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="colab-especialidades">Especialidades / Habilidades (separadas por vírgula)</label>
+            <input type="text" id="colab-especialidades" class="form-control" placeholder="Ex: python, fastapi, react, docker" autocomplete="off">
+          </div>
+
+          <div class="form-check mb-3">
+            <input type="checkbox" id="colab-ativo" class="form-check-input" checked>
+            <label for="colab-ativo" class="form-check-label" style="font-size: 13px;">Colaborador ativo para alocação e novas demandas</label>
+          </div>
+
+          <div class="modal-footer d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline" id="btn-cancel-colab-modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-collaborator"><i data-lucide="check"></i> Salvar no Banco</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADICIONAR NOVO CAMPO / COLUNA (ALTER TABLE) -->
+  <div class="modal-backdrop" id="modal-add-column" role="dialog" aria-modal="true" aria-labelledby="modal-column-title">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="d-flex align-items-center gap-2">
+          <i data-lucide="columns" class="text-primary"></i>
+          <h4 class="modal-title" id="modal-column-title">Adicionar Novo Campo na Tabela (ALTER TABLE)</h4>
+        </div>
+        <button class="btn-close" id="btn-close-column-modal" aria-label="Fechar adicionar coluna"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-column">
+          <div class="form-group mb-3">
+            <label for="col-table">Tabela de Destino *</label>
+            <select id="col-table" class="form-control" required>
+              <option value="tarefas">tarefas (Demandas / Cards do Planner)</option>
+              <option value="colaboradores">colaboradores (Membros da Equipe)</option>
+              <option value="projetos">projetos (Projetos do Sistema)</option>
+              <option value="clientes">clientes (Clientes e Contratantes)</option>
+              <option value="eventos">eventos (Log de Process Mining)</option>
+            </select>
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="col-name">Nome do Campo / Coluna *</label>
+            <input type="text" id="col-name" class="form-control" placeholder="Ex: observacoes_extras, link_pr, custo_estimado" required autocomplete="off">
+            <small class="text-muted" style="font-size:11px;">Apenas letras, números e sublinhados (snake_case).</small>
+          </div>
+
+          <div class="form-row mb-3" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group">
+              <label for="col-type">Tipo de Dado *</label>
+              <select id="col-type" class="form-control" required>
+                <option value="TEXT">TEXT (Texto livre)</option>
+                <option value="INTEGER">INTEGER (Número inteiro)</option>
+                <option value="NUMERIC">NUMERIC (Decimal / Moeda)</option>
+                <option value="BOOLEAN">BOOLEAN (Verdadeiro/Falso)</option>
+                <option value="VARCHAR(255)">VARCHAR(255) (Texto curto)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="col-default">Valor Padrão Inicial</label>
+              <input type="text" id="col-default" class="form-control" placeholder="Opcional (ex: '', 0)">
+            </div>
+          </div>
+
+          <div class="alert-box-info mb-3 d-flex gap-2 align-items-center" style="background: rgba(59, 130, 246, 0.08); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.2);">
+            <i data-lucide="info" class="text-primary" style="width:16px;height:16px;flex-shrink:0;"></i>
+            <span style="font-size:12px; color: var(--text-muted);">O campo será adicionado fisicamente ao banco de dados via <code>ALTER TABLE</code> e ficará imediatamente disponível no explorador e nas queries.</span>
+          </div>
+
+          <div class="modal-footer d-flex justify-content-end gap-2 mt-4">
+            <button type="button" class="btn btn-outline" id="btn-cancel-column-modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-column"><i data-lucide="check"></i> Adicionar Coluna</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE TOAST NOTIFICATIONS -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- SCRIPTS DA APLICAÇÃO -->
+  <script src="js/app.js?v=20261024-full-audit-1"></script>
+  <script>
+    // Inicializar ícones do Lucide
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
